@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cognitive-load-audit"
+version = "1.0.0"
+description = "Article 08 — Cognitive Load Audit: two paths to the same agent, every decision counted"
+requires-python = ">=3.11"
+dependencies = [
+    "agent-harness-core @ git+https://github.com/ketan1602/agent-harness-core.git@v1.0.0",
+    "langgraph>=0.2.0",
+    "airefinery-sdk>=1.33.0",
+    "truststore>=0.9.1",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "jinja2>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+    "ruff>=0.4.0",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["paths", "measurement", "dashboard", "shared"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "BLE", "S"]
+ignore = ["S101"]
