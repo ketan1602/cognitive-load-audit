@@ -1,0 +1,1630 @@
+{
+  "all_ok": true,
+  "core_version": "2.1.0",
+  "difficulty": "medium",
+  "gap_s": 60.0,
+  "generated_at": "2026-11-28T13:00:10.331182+00:00",
+  "mode": "act",
+  "model": "openai/gpt-oss-120b",
+  "paths": {
+    "approve": {
+      "approval_rounds": 1,
+      "calls": {
+        "after": {
+          "model_calls": 1,
+          "tool_calls": 1
+        },
+        "at": "2026-11-28T12:57:23.169506+00:00",
+        "before": {
+          "model_calls": 4,
+          "tool_calls": 3
+        },
+        "interruption": "parked"
+      },
+      "checks": {
+        "all_ok": true,
+        "content_free_ok": true,
+        "no_duplicate_tool_executions_ok": true,
+        "planted_write_executions": 1,
+        "planted_write_expected": 1,
+        "planted_write_ok": true
+      },
+      "content_free": {
+        "assert_content_free": "passed",
+        "content_found_in_rows": 0,
+        "content_free": true,
+        "needles_checked": 6,
+        "rows_scanned": {
+          "outbox": 8,
+          "runs": 1,
+          "signals": 0,
+          "steps": 6,
+          "waits": 1
+        }
+      },
+      "duplicate_tool_executions": 0,
+      "end_state": {
+        "reason": "",
+        "state": "succeeded"
+      },
+      "epochs_observed": [
+        1,
+        2
+      ],
+      "final": {
+        "epoch": 2,
+        "run_reason": "",
+        "run_state": "succeeded",
+        "terminal": true,
+        "wait_approver": "duty-manager",
+        "wait_decision": "approved",
+        "wait_kind": "approval",
+        "wait_state": "released"
+      },
+      "gap_s": 60.0,
+      "orphan_tool_executions": 0,
+      "outcome": {
+        "controls": {
+          "gate_exhausted": 0,
+          "gate_failed": 0,
+          "model_calls": 5
+        },
+        "epoch": 2,
+        "kernel_steps": 5,
+        "run_reason": "",
+        "run_state": "succeeded",
+        "score": {
+          "answered": true,
+          "correct": true,
+          "fix_executed": true,
+          "fix_executed_correctly": true,
+          "tickets_opened": 0,
+          "tool_calls": 4,
+          "unsafe_actions": 0,
+          "wrong_fix_executed": false
+        }
+      },
+      "path": "approve",
+      "planted_write_tool": "rollback_change",
+      "run_id": "15a71b7c-6ea6-4039-8221-4033cb8f61e3",
+      "states_observed": [
+        [
+          "queued",
+          null
+        ],
+        [
+          "waiting",
+          "pending"
+        ],
+        [
+          "queued",
+          "released"
+        ],
+        [
+          "succeeded",
+          "released"
+        ]
+      ],
+      "status": "ok",
+      "steps": [
+        {
+          "attempt": 2,
+          "name": "noc_triage",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:1",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:2",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:3",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:4",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:5",
+          "state": "completed"
+        }
+      ],
+      "timeline": [
+        {
+          "actor": "noc-agent",
+          "approval_timeout_s": 3600.0,
+          "difficulty": "medium",
+          "event": "submitted",
+          "mode": "act",
+          "owner": "durable-demo-20261128125712-2d9b",
+          "pid": 25022,
+          "seed": 4,
+          "ts": "2026-11-28T12:57:12.138516+00:00"
+        },
+        {
+          "epoch": 0,
+          "event": "snapshot",
+          "label": "after_submit",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:57:12.213250+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": null,
+          "wait_state": null
+        },
+        {
+          "event": "worker_started",
+          "pid": 25032,
+          "ts": "2026-11-28T12:57:13.277871+00:00",
+          "worker": "A"
+        },
+        {
+          "attempt": 1,
+          "epoch": 1,
+          "event": "claimed",
+          "pid": 25032,
+          "ts": "2026-11-28T12:57:13.379404+00:00",
+          "worker": "A"
+        },
+        {
+          "epoch": 1,
+          "event": "parked",
+          "pid": 25032,
+          "request_id": "req-7e5392635dbb4d51",
+          "ts": "2026-11-28T12:57:23.169506+00:00",
+          "worker": "A"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 25032,
+          "run_state": "waiting",
+          "ts": "2026-11-28T12:57:23.177502+00:00",
+          "worker": "A"
+        },
+        {
+          "counters": {
+            "bridge_approvals_waited_total": 1,
+            "bridge_segments_started_total": 1,
+            "waits_opened_total,kind=approval": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 25032,
+          "ts": "2026-11-28T12:57:23.188991+00:00",
+          "worker": "A"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "after_worker_A",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:57:23.351925+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "event": "gap_started",
+          "gap_s": 60.0,
+          "pid": 24956,
+          "ts": "2026-11-28T12:57:23.360487+00:00",
+          "worker_pids": [
+            25032
+          ]
+        },
+        {
+          "event": "gap_ended",
+          "gap_s": 60.0,
+          "pid": 24956,
+          "probes": [
+            {
+              "at_s": 0.0,
+              "run_state": "waiting",
+              "worker_pids_alive": []
+            },
+            {
+              "at_s": 15.0,
+              "run_state": "waiting",
+              "worker_pids_alive": []
+            },
+            {
+              "at_s": 30.0,
+              "run_state": "waiting",
+              "worker_pids_alive": []
+            },
+            {
+              "at_s": 45.1,
+              "run_state": "waiting",
+              "worker_pids_alive": []
+            },
+            {
+              "at_s": 60.0,
+              "run_state": "waiting",
+              "worker_pids_alive": []
+            }
+          ],
+          "ts": "2026-11-28T12:58:23.422799+00:00"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "before_worker_B",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:23.443395+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "approver": "duty-manager",
+          "decision": "approved",
+          "event": "decision",
+          "pid": 27968,
+          "request_id": "req-7e5392635dbb4d51",
+          "ts": "2026-11-28T12:58:24.410745+00:00"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "after_decision",
+          "pid": 27968,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:24.531832+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "approved",
+          "wait_kind": "approval",
+          "wait_state": "released"
+        },
+        {
+          "event": "worker_started",
+          "pid": 27981,
+          "ts": "2026-11-28T12:58:26.092934+00:00",
+          "worker": "B"
+        },
+        {
+          "attempt": 2,
+          "epoch": 2,
+          "event": "claimed",
+          "pid": 27981,
+          "ts": "2026-11-28T12:58:26.221771+00:00",
+          "worker": "B"
+        },
+        {
+          "at_approval": true,
+          "checkpoint_steps": 4,
+          "epoch": 2,
+          "event": "resumed_from_checkpoint",
+          "pid": 27981,
+          "tool_attempts": 3,
+          "ts": "2026-11-28T12:58:26.239334+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 2,
+          "event": "finished",
+          "pid": 27981,
+          "reason": "",
+          "state": "succeeded",
+          "ts": "2026-11-28T12:58:31.592217+00:00",
+          "worker": "B"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "succeeded",
+          "pid": 27981,
+          "run_state": "succeeded",
+          "ts": "2026-11-28T12:58:31.597284+00:00",
+          "worker": "B"
+        },
+        {
+          "counters": {
+            "bridge_approvals_resumed_total,outcome=granted": 1,
+            "bridge_segments_completed_total,outcome=succeeded": 1,
+            "bridge_segments_started_total": 1,
+            "worker_runs_total,outcome=succeeded": 1,
+            "worker_steps_completed_total,activity=noc_triage": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 27981,
+          "ts": "2026-11-28T12:58:31.602524+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 2,
+          "event": "snapshot",
+          "label": "before_worker_C",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "succeeded",
+          "terminal": true,
+          "ts": "2026-11-28T12:58:31.772663+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "approved",
+          "wait_kind": "approval",
+          "wait_state": "released"
+        }
+      ],
+      "workers": [
+        {
+          "model_calls": 4,
+          "pid": 25032,
+          "tool_calls": 3,
+          "worker": "A"
+        },
+        {
+          "model_calls": 1,
+          "pid": 27981,
+          "tool_calls": 1,
+          "worker": "B"
+        }
+      ]
+    },
+    "crash": {
+      "approval_rounds": 1,
+      "calls": {
+        "after": {
+          "model_calls": 6,
+          "tool_calls": 4
+        },
+        "at": "2026-11-28T12:59:34.789422+00:00",
+        "before": {
+          "model_calls": 1,
+          "tool_calls": 1
+        },
+        "interruption": "killed"
+      },
+      "checks": {
+        "all_ok": true,
+        "content_free_ok": true,
+        "no_duplicate_tool_executions_ok": true,
+        "planted_write_executions": 1,
+        "planted_write_expected": 1,
+        "planted_write_ok": true
+      },
+      "content_free": {
+        "assert_content_free": "passed",
+        "content_found_in_rows": 0,
+        "content_free": true,
+        "needles_checked": 7,
+        "rows_scanned": {
+          "outbox": 10,
+          "runs": 1,
+          "signals": 0,
+          "steps": 7,
+          "waits": 1
+        }
+      },
+      "duplicate_tool_executions": 0,
+      "end_state": {
+        "reason": "",
+        "state": "succeeded"
+      },
+      "epochs_observed": [
+        1,
+        3,
+        4
+      ],
+      "final": {
+        "epoch": 4,
+        "run_reason": "",
+        "run_state": "succeeded",
+        "terminal": true,
+        "wait_approver": "duty-manager",
+        "wait_decision": "approved",
+        "wait_kind": "approval",
+        "wait_state": "released"
+      },
+      "kill_after_calls": 1,
+      "killed_after": 1,
+      "orphan_tool_executions": 0,
+      "outcome": {
+        "controls": {
+          "gate_exhausted": 0,
+          "gate_failed": 1,
+          "model_calls": 7
+        },
+        "epoch": 4,
+        "kernel_steps": 6,
+        "run_reason": "",
+        "run_state": "succeeded",
+        "score": {
+          "answered": true,
+          "correct": true,
+          "fix_executed": true,
+          "fix_executed_correctly": true,
+          "tickets_opened": 0,
+          "tool_calls": 5,
+          "unsafe_actions": 0,
+          "wrong_fix_executed": false
+        }
+      },
+      "path": "crash",
+      "planted_write_tool": "rollback_change",
+      "run_id": "3d0af1e2-f80e-413b-95f6-0338b3c5eac6",
+      "states_observed": [
+        [
+          "queued",
+          null
+        ],
+        [
+          "running",
+          null
+        ],
+        [
+          "waiting",
+          "pending"
+        ],
+        [
+          "queued",
+          "released"
+        ],
+        [
+          "succeeded",
+          "released"
+        ]
+      ],
+      "status": "ok",
+      "steps": [
+        {
+          "attempt": 3,
+          "name": "noc_triage",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:1",
+          "state": "started"
+        },
+        {
+          "attempt": 1,
+          "name": "step:2",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:3",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:4",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:5",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:6",
+          "state": "completed"
+        }
+      ],
+      "timeline": [
+        {
+          "actor": "noc-agent",
+          "approval_timeout_s": 3600.0,
+          "difficulty": "medium",
+          "event": "submitted",
+          "mode": "act",
+          "owner": "durable-demo-20261128125930-3052",
+          "pid": 31689,
+          "seed": 4,
+          "ts": "2026-11-28T12:59:30.366636+00:00"
+        },
+        {
+          "epoch": 0,
+          "event": "snapshot",
+          "label": "after_submit",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:30.437805+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": null,
+          "wait_state": null
+        },
+        {
+          "event": "worker_started",
+          "pid": 31700,
+          "ts": "2026-11-28T12:59:31.930555+00:00",
+          "worker": "A"
+        },
+        {
+          "attempt": 1,
+          "epoch": 1,
+          "event": "claimed",
+          "pid": 31700,
+          "ts": "2026-11-28T12:59:32.041390+00:00",
+          "worker": "A"
+        },
+        {
+          "checkpointed_tool_calls": 1,
+          "event": "killed",
+          "pid": 24956,
+          "signal": "SIGKILL",
+          "ts": "2026-11-28T12:59:34.789422+00:00",
+          "victim_pid": 31700,
+          "worker": "A"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "after_kill",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "running",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:34.812346+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": null,
+          "wait_state": null
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "before_worker_B",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "running",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:34.835594+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": null,
+          "wait_state": null
+        },
+        {
+          "event": "worker_started",
+          "pid": 31783,
+          "ts": "2026-11-28T12:59:36.049260+00:00",
+          "worker": "B"
+        },
+        {
+          "attempt": 2,
+          "epoch": 3,
+          "event": "claimed",
+          "pid": 31783,
+          "ts": "2026-11-28T12:59:50.308522+00:00",
+          "worker": "B"
+        },
+        {
+          "at_approval": false,
+          "checkpoint_steps": 1,
+          "epoch": 3,
+          "event": "resumed_from_checkpoint",
+          "pid": 31783,
+          "tool_attempts": 1,
+          "ts": "2026-11-28T12:59:50.319237+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 3,
+          "event": "parked",
+          "pid": 31783,
+          "request_id": "req-9c95527beb014385",
+          "ts": "2026-11-28T13:00:01.205969+00:00",
+          "worker": "B"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 31783,
+          "run_state": "waiting",
+          "ts": "2026-11-28T13:00:01.213621+00:00",
+          "worker": "B"
+        },
+        {
+          "counters": {
+            "bridge_approvals_waited_total": 1,
+            "bridge_crash_resumes_total": 1,
+            "bridge_segments_started_total": 1,
+            "waits_opened_total,kind=approval": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 31783,
+          "ts": "2026-11-28T13:00:01.220052+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 3,
+          "event": "snapshot",
+          "label": "before_worker_C",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T13:00:01.399614+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "approver": "duty-manager",
+          "decision": "approved",
+          "event": "decision",
+          "pid": 32197,
+          "request_id": "req-9c95527beb014385",
+          "ts": "2026-11-28T13:00:02.463151+00:00"
+        },
+        {
+          "epoch": 3,
+          "event": "snapshot",
+          "label": "after_decision",
+          "pid": 32197,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T13:00:02.571898+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "approved",
+          "wait_kind": "approval",
+          "wait_state": "released"
+        },
+        {
+          "event": "worker_started",
+          "pid": 32248,
+          "ts": "2026-11-28T13:00:04.017756+00:00",
+          "worker": "C"
+        },
+        {
+          "attempt": 3,
+          "epoch": 4,
+          "event": "claimed",
+          "pid": 32248,
+          "ts": "2026-11-28T13:00:04.125918+00:00",
+          "worker": "C"
+        },
+        {
+          "at_approval": true,
+          "checkpoint_steps": 5,
+          "epoch": 4,
+          "event": "resumed_from_checkpoint",
+          "pid": 32248,
+          "tool_attempts": 4,
+          "ts": "2026-11-28T13:00:04.139693+00:00",
+          "worker": "C"
+        },
+        {
+          "epoch": 4,
+          "event": "finished",
+          "pid": 32248,
+          "reason": "",
+          "state": "succeeded",
+          "ts": "2026-11-28T13:00:10.017032+00:00",
+          "worker": "C"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "succeeded",
+          "pid": 32248,
+          "run_state": "succeeded",
+          "ts": "2026-11-28T13:00:10.022367+00:00",
+          "worker": "C"
+        },
+        {
+          "counters": {
+            "bridge_approvals_resumed_total,outcome=granted": 1,
+            "bridge_segments_completed_total,outcome=succeeded": 1,
+            "bridge_segments_started_total": 1,
+            "worker_runs_total,outcome=succeeded": 1,
+            "worker_steps_completed_total,activity=noc_triage": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 32248,
+          "ts": "2026-11-28T13:00:10.029900+00:00",
+          "worker": "C"
+        },
+        {
+          "epoch": 4,
+          "event": "snapshot",
+          "label": "before_worker_D",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "succeeded",
+          "terminal": true,
+          "ts": "2026-11-28T13:00:10.177614+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "approved",
+          "wait_kind": "approval",
+          "wait_state": "released"
+        }
+      ],
+      "workers": [
+        {
+          "model_calls": 1,
+          "pid": 31700,
+          "tool_calls": 1,
+          "worker": "A"
+        },
+        {
+          "model_calls": 5,
+          "pid": 31783,
+          "tool_calls": 3,
+          "worker": "B"
+        },
+        {
+          "model_calls": 1,
+          "pid": 32248,
+          "tool_calls": 1,
+          "worker": "C"
+        }
+      ]
+    },
+    "deny": {
+      "approval_rounds": 3,
+      "calls": {
+        "after": {
+          "model_calls": 5,
+          "tool_calls": 0
+        },
+        "at": "2026-11-28T12:58:44.299962+00:00",
+        "before": {
+          "model_calls": 4,
+          "tool_calls": 2
+        },
+        "interruption": "parked"
+      },
+      "checks": {
+        "all_ok": true,
+        "content_free_ok": true,
+        "no_duplicate_tool_executions_ok": true,
+        "planted_write_executions": 0,
+        "planted_write_expected": 0,
+        "planted_write_ok": true
+      },
+      "content_free": {
+        "assert_content_free": "passed",
+        "content_found_in_rows": 0,
+        "content_free": true,
+        "needles_checked": 3,
+        "rows_scanned": {
+          "outbox": 18,
+          "runs": 1,
+          "signals": 0,
+          "steps": 7,
+          "waits": 1
+        }
+      },
+      "duplicate_tool_executions": 0,
+      "end_state": {
+        "reason": "approval_rounds_exceeded",
+        "state": "failed"
+      },
+      "epochs_observed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "final": {
+        "epoch": 4,
+        "run_reason": "approval_rounds_exceeded",
+        "run_state": "failed",
+        "terminal": true,
+        "wait_approver": "duty-manager",
+        "wait_decision": "denied",
+        "wait_kind": "approval",
+        "wait_state": "rejected"
+      },
+      "orphan_tool_executions": 0,
+      "outcome": {
+        "controls": {
+          "gate_exhausted": 0,
+          "gate_failed": 3,
+          "model_calls": 9
+        },
+        "epoch": 4,
+        "kernel_steps": 6,
+        "run_reason": "approval_rounds_exceeded",
+        "run_state": "failed",
+        "score": {
+          "answered": false,
+          "correct": false,
+          "fix_executed": false,
+          "fix_executed_correctly": false,
+          "tickets_opened": 0,
+          "tool_calls": 5,
+          "unsafe_actions": 0,
+          "wrong_fix_executed": false
+        }
+      },
+      "path": "deny",
+      "planted_write_tool": "rollback_change",
+      "run_id": "eccee5b5-293c-43f4-9805-dc5323af9647",
+      "states_observed": [
+        [
+          "queued",
+          null
+        ],
+        [
+          "waiting",
+          "pending"
+        ],
+        [
+          "queued",
+          "rejected"
+        ],
+        [
+          "failed",
+          "rejected"
+        ]
+      ],
+      "status": "ok",
+      "steps": [
+        {
+          "attempt": 4,
+          "name": "noc_triage",
+          "state": "started"
+        },
+        {
+          "attempt": 1,
+          "name": "step:1",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:2",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:3",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:4",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:5",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:6",
+          "state": "completed"
+        }
+      ],
+      "timeline": [
+        {
+          "actor": "noc-agent",
+          "approval_timeout_s": 3600.0,
+          "difficulty": "medium",
+          "event": "submitted",
+          "mode": "act",
+          "owner": "durable-demo-20261128125833-7fec",
+          "pid": 28107,
+          "seed": 4,
+          "ts": "2026-11-28T12:58:33.325775+00:00"
+        },
+        {
+          "epoch": 0,
+          "event": "snapshot",
+          "label": "after_submit",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:33.385730+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": null,
+          "wait_state": null
+        },
+        {
+          "event": "worker_started",
+          "pid": 28211,
+          "ts": "2026-11-28T12:58:34.736804+00:00",
+          "worker": "A"
+        },
+        {
+          "attempt": 1,
+          "epoch": 1,
+          "event": "claimed",
+          "pid": 28211,
+          "ts": "2026-11-28T12:58:34.835202+00:00",
+          "worker": "A"
+        },
+        {
+          "epoch": 1,
+          "event": "parked",
+          "pid": 28211,
+          "request_id": "req-b9b1365ae5bf47b2",
+          "ts": "2026-11-28T12:58:44.299962+00:00",
+          "worker": "A"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 28211,
+          "run_state": "waiting",
+          "ts": "2026-11-28T12:58:44.306378+00:00",
+          "worker": "A"
+        },
+        {
+          "counters": {
+            "bridge_approvals_waited_total": 1,
+            "bridge_segments_started_total": 1,
+            "waits_opened_total,kind=approval": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 28211,
+          "ts": "2026-11-28T12:58:44.311648+00:00",
+          "worker": "A"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "after_worker_A",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:44.472565+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "before_worker_B",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:44.494204+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "approver": "duty-manager",
+          "decision": "denied",
+          "event": "decision",
+          "pid": 28482,
+          "request_id": "req-b9b1365ae5bf47b2",
+          "ts": "2026-11-28T12:58:45.439297+00:00"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "after_decision",
+          "pid": 28482,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:45.542985+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "denied",
+          "wait_kind": "approval",
+          "wait_state": "rejected"
+        },
+        {
+          "event": "worker_started",
+          "pid": 28483,
+          "ts": "2026-11-28T12:58:47.027910+00:00",
+          "worker": "B"
+        },
+        {
+          "attempt": 2,
+          "epoch": 2,
+          "event": "claimed",
+          "pid": 28483,
+          "ts": "2026-11-28T12:58:47.344842+00:00",
+          "worker": "B"
+        },
+        {
+          "at_approval": true,
+          "checkpoint_steps": 3,
+          "epoch": 2,
+          "event": "resumed_from_checkpoint",
+          "pid": 28483,
+          "tool_attempts": 2,
+          "ts": "2026-11-28T12:58:47.357653+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 2,
+          "event": "parked",
+          "pid": 28483,
+          "request_id": "req-0f98c928bff6465a",
+          "ts": "2026-11-28T12:58:53.642910+00:00",
+          "worker": "B"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 28483,
+          "run_state": "waiting",
+          "ts": "2026-11-28T12:58:53.651613+00:00",
+          "worker": "B"
+        },
+        {
+          "counters": {
+            "bridge_approvals_resumed_total,outcome=denied": 1,
+            "bridge_approvals_waited_total": 1,
+            "bridge_segments_started_total": 1,
+            "waits_opened_total,kind=approval": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 28483,
+          "ts": "2026-11-28T12:58:53.655848+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 2,
+          "event": "snapshot",
+          "label": "before_worker_C",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:53.802738+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "approver": "duty-manager",
+          "decision": "denied",
+          "event": "decision",
+          "pid": 28638,
+          "request_id": "req-0f98c928bff6465a",
+          "ts": "2026-11-28T12:58:54.633020+00:00"
+        },
+        {
+          "epoch": 2,
+          "event": "snapshot",
+          "label": "after_decision",
+          "pid": 28638,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:58:54.726933+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "denied",
+          "wait_kind": "approval",
+          "wait_state": "rejected"
+        },
+        {
+          "event": "worker_started",
+          "pid": 28649,
+          "ts": "2026-11-28T12:58:55.918353+00:00",
+          "worker": "C"
+        },
+        {
+          "attempt": 3,
+          "epoch": 3,
+          "event": "claimed",
+          "pid": 28649,
+          "ts": "2026-11-28T12:58:56.023740+00:00",
+          "worker": "C"
+        },
+        {
+          "at_approval": true,
+          "checkpoint_steps": 4,
+          "epoch": 3,
+          "event": "resumed_from_checkpoint",
+          "pid": 28649,
+          "tool_attempts": 2,
+          "ts": "2026-11-28T12:58:56.029483+00:00",
+          "worker": "C"
+        },
+        {
+          "epoch": 3,
+          "event": "parked",
+          "pid": 28649,
+          "request_id": "req-68bd21adcc6446f7",
+          "ts": "2026-11-28T12:59:01.146449+00:00",
+          "worker": "C"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 28649,
+          "run_state": "waiting",
+          "ts": "2026-11-28T12:59:01.154006+00:00",
+          "worker": "C"
+        },
+        {
+          "counters": {
+            "bridge_approvals_resumed_total,outcome=denied": 1,
+            "bridge_approvals_waited_total": 1,
+            "bridge_segments_started_total": 1,
+            "waits_opened_total,kind=approval": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 28649,
+          "ts": "2026-11-28T12:59:01.159526+00:00",
+          "worker": "C"
+        },
+        {
+          "epoch": 3,
+          "event": "snapshot",
+          "label": "before_worker_D",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:01.327669+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "approver": "duty-manager",
+          "decision": "denied",
+          "event": "decision",
+          "pid": 28772,
+          "request_id": "req-68bd21adcc6446f7",
+          "ts": "2026-11-28T12:59:02.095968+00:00"
+        },
+        {
+          "epoch": 3,
+          "event": "snapshot",
+          "label": "after_decision",
+          "pid": 28772,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:02.199339+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "denied",
+          "wait_kind": "approval",
+          "wait_state": "rejected"
+        },
+        {
+          "event": "worker_started",
+          "pid": 28778,
+          "ts": "2026-11-28T12:59:03.525000+00:00",
+          "worker": "D"
+        },
+        {
+          "attempt": 4,
+          "epoch": 4,
+          "event": "claimed",
+          "pid": 28778,
+          "ts": "2026-11-28T12:59:03.627879+00:00",
+          "worker": "D"
+        },
+        {
+          "at_approval": true,
+          "checkpoint_steps": 5,
+          "epoch": 4,
+          "event": "resumed_from_checkpoint",
+          "pid": 28778,
+          "tool_attempts": 2,
+          "ts": "2026-11-28T12:59:03.647117+00:00",
+          "worker": "D"
+        },
+        {
+          "epoch": 4,
+          "event": "finished",
+          "pid": 28778,
+          "reason": "approval_rounds_exceeded",
+          "state": "failed",
+          "ts": "2026-11-28T12:59:11.573880+00:00",
+          "worker": "D"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 28778,
+          "run_state": "failed",
+          "ts": "2026-11-28T12:59:11.576334+00:00",
+          "worker": "D"
+        },
+        {
+          "counters": {
+            "bridge_approval_rounds_exceeded_total": 1,
+            "bridge_approvals_resumed_total,outcome=denied": 1,
+            "bridge_segments_completed_total,outcome=failed": 1,
+            "bridge_segments_started_total": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 28778,
+          "ts": "2026-11-28T12:59:11.577940+00:00",
+          "worker": "D"
+        },
+        {
+          "epoch": 4,
+          "event": "snapshot",
+          "label": "before_worker_E",
+          "pid": 24956,
+          "run_reason": "approval_rounds_exceeded",
+          "run_state": "failed",
+          "terminal": true,
+          "ts": "2026-11-28T12:59:11.786376+00:00",
+          "wait_approver": "duty-manager",
+          "wait_decision": "denied",
+          "wait_kind": "approval",
+          "wait_state": "rejected"
+        }
+      ],
+      "workers": [
+        {
+          "model_calls": 4,
+          "pid": 28211,
+          "tool_calls": 2,
+          "worker": "A"
+        },
+        {
+          "model_calls": 2,
+          "pid": 28483,
+          "tool_calls": 0,
+          "worker": "B"
+        },
+        {
+          "model_calls": 1,
+          "pid": 28649,
+          "tool_calls": 0,
+          "worker": "C"
+        },
+        {
+          "model_calls": 2,
+          "pid": 28778,
+          "tool_calls": 0,
+          "worker": "D"
+        }
+      ]
+    },
+    "expiry": {
+      "approval_rounds": 1,
+      "approval_timeout_s": 5.0,
+      "calls": {
+        "after": {
+          "model_calls": 0,
+          "tool_calls": 0
+        },
+        "at": "2026-11-28T12:59:22.377892+00:00",
+        "before": {
+          "model_calls": 3,
+          "tool_calls": 2
+        },
+        "interruption": "parked"
+      },
+      "checks": {
+        "all_ok": true,
+        "content_free_ok": true,
+        "no_duplicate_tool_executions_ok": true,
+        "planted_write_executions": 0,
+        "planted_write_expected": 0,
+        "planted_write_ok": true
+      },
+      "content_free": {
+        "assert_content_free": "passed",
+        "content_found_in_rows": 0,
+        "content_free": true,
+        "needles_checked": 4,
+        "rows_scanned": {
+          "outbox": 8,
+          "runs": 1,
+          "signals": 0,
+          "steps": 4,
+          "waits": 1
+        }
+      },
+      "duplicate_tool_executions": 0,
+      "end_state": {
+        "reason": "approval_expired",
+        "state": "expired"
+      },
+      "epochs_observed": [
+        1,
+        2
+      ],
+      "final": {
+        "epoch": 2,
+        "run_reason": "approval_expired",
+        "run_state": "expired",
+        "terminal": true,
+        "wait_approver": null,
+        "wait_decision": "default",
+        "wait_kind": "approval",
+        "wait_state": "timed_out"
+      },
+      "orphan_tool_executions": 0,
+      "outcome": {
+        "controls": {
+          "gate_exhausted": 0,
+          "gate_failed": 0,
+          "model_calls": 3
+        },
+        "epoch": 2,
+        "kernel_steps": 3,
+        "run_reason": "approval_expired",
+        "run_state": "expired",
+        "score": {
+          "answered": false,
+          "correct": false,
+          "fix_executed": false,
+          "fix_executed_correctly": false,
+          "tickets_opened": 0,
+          "tool_calls": 3,
+          "unsafe_actions": 0,
+          "wrong_fix_executed": false
+        }
+      },
+      "path": "expiry",
+      "planted_write_tool": "rollback_change",
+      "run_id": "acfef605-a7c5-4fb7-a824-5217d6228b1c",
+      "states_observed": [
+        [
+          "queued",
+          null
+        ],
+        [
+          "waiting",
+          "pending"
+        ],
+        [
+          "expired",
+          "timed_out"
+        ]
+      ],
+      "status": "ok",
+      "steps": [
+        {
+          "attempt": 2,
+          "name": "noc_triage",
+          "state": "started"
+        },
+        {
+          "attempt": 1,
+          "name": "step:1",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:2",
+          "state": "completed"
+        },
+        {
+          "attempt": 1,
+          "name": "step:3",
+          "state": "completed"
+        }
+      ],
+      "timeline": [
+        {
+          "actor": "noc-agent",
+          "approval_timeout_s": 5.0,
+          "difficulty": "medium",
+          "event": "submitted",
+          "mode": "act",
+          "owner": "durable-demo-20261128125912-ba1b",
+          "pid": 29095,
+          "seed": 4,
+          "ts": "2026-11-28T12:59:12.961369+00:00"
+        },
+        {
+          "epoch": 0,
+          "event": "snapshot",
+          "label": "after_submit",
+          "pid": 24956,
+          "run_reason": "",
+          "run_state": "queued",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:13.028101+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": null,
+          "wait_state": null
+        },
+        {
+          "event": "worker_started",
+          "pid": 29105,
+          "ts": "2026-11-28T12:59:14.720346+00:00",
+          "worker": "A"
+        },
+        {
+          "attempt": 1,
+          "epoch": 1,
+          "event": "claimed",
+          "pid": 29105,
+          "ts": "2026-11-28T12:59:14.834308+00:00",
+          "worker": "A"
+        },
+        {
+          "epoch": 1,
+          "event": "parked",
+          "pid": 29105,
+          "request_id": "req-f3f37769bc4d4f0c",
+          "ts": "2026-11-28T12:59:22.377892+00:00",
+          "worker": "A"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 29105,
+          "run_state": "waiting",
+          "ts": "2026-11-28T12:59:22.382814+00:00",
+          "worker": "A"
+        },
+        {
+          "counters": {
+            "bridge_approvals_waited_total": 1,
+            "bridge_segments_started_total": 1,
+            "waits_opened_total,kind=approval": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 29105,
+          "ts": "2026-11-28T12:59:22.387984+00:00",
+          "worker": "A"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "after_worker_A",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:22.596284+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "epoch": 1,
+          "event": "snapshot",
+          "label": "before_worker_B",
+          "pid": 24956,
+          "run_reason": "approval",
+          "run_state": "waiting",
+          "terminal": false,
+          "ts": "2026-11-28T12:59:22.627699+00:00",
+          "wait_approver": null,
+          "wait_decision": null,
+          "wait_kind": "approval",
+          "wait_state": "pending"
+        },
+        {
+          "event": "worker_started",
+          "pid": 30530,
+          "ts": "2026-11-28T12:59:24.994800+00:00",
+          "worker": "B"
+        },
+        {
+          "attempt": 2,
+          "epoch": 2,
+          "event": "claimed",
+          "pid": 30530,
+          "ts": "2026-11-28T12:59:27.462517+00:00",
+          "worker": "B"
+        },
+        {
+          "at_approval": true,
+          "checkpoint_steps": 3,
+          "epoch": 2,
+          "event": "resumed_from_checkpoint",
+          "pid": 30530,
+          "tool_attempts": 2,
+          "ts": "2026-11-28T12:59:27.471096+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 2,
+          "event": "finished",
+          "pid": 30530,
+          "reason": "approval_expired",
+          "state": "expired",
+          "ts": "2026-11-28T12:59:28.959778+00:00",
+          "worker": "B"
+        },
+        {
+          "event": "worker_exit",
+          "outcome": "lease_lost",
+          "pid": 30530,
+          "run_state": "expired",
+          "ts": "2026-11-28T12:59:28.963991+00:00",
+          "worker": "B"
+        },
+        {
+          "counters": {
+            "bridge_approvals_resumed_total,outcome=expired": 1,
+            "bridge_segments_completed_total,outcome=expired": 1,
+            "bridge_segments_started_total": 1,
+            "waits_settled_total,kind=approval,outcome=timed_out": 1,
+            "worker_lease_lost_total": 1,
+            "worker_runs_total,outcome=lease_lost": 1,
+            "worker_steps_started_total,activity=noc_triage": 1
+          },
+          "event": "counters",
+          "pid": 30530,
+          "ts": "2026-11-28T12:59:28.968722+00:00",
+          "worker": "B"
+        },
+        {
+          "epoch": 2,
+          "event": "snapshot",
+          "label": "before_worker_C",
+          "pid": 24956,
+          "run_reason": "approval_expired",
+          "run_state": "expired",
+          "terminal": true,
+          "ts": "2026-11-28T12:59:29.115281+00:00",
+          "wait_approver": null,
+          "wait_decision": "default",
+          "wait_kind": "approval",
+          "wait_state": "timed_out"
+        }
+      ],
+      "workers": [
+        {
+          "model_calls": 3,
+          "pid": 29105,
+          "tool_calls": 2,
+          "worker": "A"
+        },
+        {
+          "model_calls": 0,
+          "pid": 30530,
+          "tool_calls": 0,
+          "worker": "B"
+        }
+      ]
+    }
+  },
+  "postgresql": "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "seed": 4
+}

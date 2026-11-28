@@ -11,3 +11,8 @@ venv/
 .pytest_cache/
 htmlcov/
 .coverage
+
+# real, private inputs and anything derived from them stay on this machine
+local/
+.venv-demo/
+measurements/superseded/
