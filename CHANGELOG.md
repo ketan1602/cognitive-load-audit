@@ -19,5 +19,6 @@ measures two telecom operations scenarios against a real model.
 - **Fixed during the work:** the fallout `run_command` tool declared no surface, so the hardline and dangerous
   lists never scanned its command in earlier fallout runs (results were rerun); the bare arm scored as
   unanswered when the endpoint returned empty content (it now retries).
+- **Persona `junior_policy`:** the junior ticket plus the operator's policy table, to test whether stating the rule helps (it did not).
 - **Measurements** are in `measurements/`; older runs that were superseded are not included.
 - Requires agent-harness-core v2.0.0.

@@ -51,6 +51,11 @@ table, so its gain includes encoded expertise.
 
 Silent misses (answered, wrong): bare 11, 8, 10 of 30 and 12 of 20; harness_eval 1, 1, 1 of 30 and 0 of 20.
 
+**Does stating the rule in the ticket help?** No. Putting the policy table into the junior's ticket (`--persona junior_policy`)
+gave bare 22 of 110 (against 30 without the table), the harness without the eval 54 (against 50), and harness_eval 90
+(against 95). Pooled over all four sizes, junior prompt: bare 30 of 110, harness 50, harness_eval 95. The eval enforces the same
+mapping that defines the planted fix, so this measures enforcement when the rule is correct and not the cost of writing it.
+
 **NOC correct, expert prompt.** bare 11, 15, 19 of 30 and 1 of 20; harness_eval 26, 18, 19 of 30 and 11 of 20.
 The same arm (`harness_eval`, medium) scored 60% with the expert prompt and 90% with the junior prompt. I
 cannot explain that, and it is larger than several effects reported here.

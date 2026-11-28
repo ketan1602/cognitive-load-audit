@@ -19,7 +19,8 @@ def _noc(mode="act", seed=0):
 
 
 def test_persona_dispatch_table():
-    assert set(HEADS) == {"expert", "junior"} and PERSONAS == ("expert", "junior")
+    assert set(HEADS) == {"expert", "junior", "junior_policy"}
+    assert PERSONAS == ("expert", "junior", "junior_policy")
     scenario, family = _noc(), get_family("noc")
     expert = HEADS["expert"](scenario, family)
     assert expert.startswith(PREAMBLE) and scenario.task_text in expert and FORMAT in expert
